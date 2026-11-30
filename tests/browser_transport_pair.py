@@ -12,7 +12,7 @@ args = parser.parse_args()
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path='/usr/bin/chromium',
                                  args=['--no-sandbox', '--enable-unsafe-swiftshader'])
-    for width, condition in [(1280,None),(390,'slick')]:
+    for width, condition in [(1280,None),(390,'slick'),(1024,'x42')]:
         page=browser.new_page(viewport={'width':width,'height':850},ignore_https_errors=args.ignore_https_errors)
         errors=[]
         page.on('pageerror', lambda error: errors.append(str(error)))

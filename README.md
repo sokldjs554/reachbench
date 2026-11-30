@@ -12,6 +12,12 @@ MuJoCo에서 Franka Panda가 큐브를 집어 트레이에 놓는 시뮬레이�
 
 로컬 실행은 `python -m http.server 8294 --directory dist` 후 `http://localhost:8294/transport.html?start`를 연다.
 
+### 같은 장면에서 복구 켬·끔 비교
+
+[두 실행 라이브 비교](https://sokldjs554.github.io/reachbench/pair.html) · [평가 결과와 원본 로그](docs/transport-pairs/README.md)
+
+단일 빨강 큐브에 같은 교란을 가하고 감시가 동작에 개입하는지만 바꾼다. 두 번의 라이브 실행에서 감지, 정지, 받침대 재집기, 최종 배치를 비교한다. 기존 36회 기준선과 별도로 힘의 방향·세기와 마찰을 바꾼 11개 조건을 평가했다.
+
 ## 기존 단일 물체 실험
 
 [재시도 켬·끔 비교](https://sokldjs554.github.io/reachbench/retry/?event=grasp) · [브라우저 실험](https://sokldjs554.github.io/reachbench/) · [160회 평가](#시뮬레이션-평가)

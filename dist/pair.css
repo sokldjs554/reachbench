@@ -66,3 +66,14 @@
 #finishes figcaption {
   font-size: 0.9rem;
 }
+
+.examples {
+  margin: 0 0 12px;
+}
+.examples summary {
+  cursor: pointer;
+  color: #176761;
+}
+.examples p {
+  margin: 0.4rem 0;
+}
