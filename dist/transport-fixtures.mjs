@@ -7,6 +7,15 @@ export function disturb(cell, t) {
     g = cell.id("GEOM", bodyName(cell.color) + "_geom");
   const testColor = single ? "red" : "green";
   if (cell.color !== testColor) return;
+  const profile=cell.fixture.profile;
+  if(profile){
+    const step=Math.round(t/profile.dt);
+    const active=step>=profile.startStep && step<profile.startStep+profile.steps;
+    cell.model.geom_friction[3*g]=profile.friction;
+    cell.data.xfrc_applied.set(active ? profile.force : [0,0,0],6*body);
+    if(active && profile.force.some(v=>v!==0))cell.fixture.forceSteps++;
+    return;
+  }
   if (scenario === "friction") cell.model.geom_friction[3 * g] = 0.015;
   cell.data.xfrc_applied[6 * body] =
     (scenario === "force" || scenario === "mixed" || scenario === "drop") &&

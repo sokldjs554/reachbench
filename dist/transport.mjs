@@ -1,3 +1,4 @@
+import {profileFor} from "./pair-conditions.mjs";
 import {
   disturb,
   beforeRefresh,
@@ -72,7 +73,7 @@ export class TransportCell extends Workbench {
     this.drops = {};
     this.color = "red";
     this.marker.visible = false;
-    this.fixture = { scenario, single, active: false };
+    this.fixture = { scenario, single, profile:profileFor(scenario), forceSteps:0 };
     d.qpos.set(HOME);
     d.qpos[7] = d.qpos[8] = 0.04;
     d.ctrl.set(HOME);
@@ -105,6 +106,10 @@ export class TransportCell extends Workbench {
     m.body_pos.set([0.48, -0.2, -0.5], 3 * this.occluder);
     this.mj.mj_forward(m, d);
     for (let i = 0; i < 250; i++) this.mj.mj_step(m, d);
+    if(this.fixture.profile){
+      const id=this.id("BODY","cube");
+      this.fixture.initial=Array.from(d.xpos.slice(3*id,3*id+3));
+    }
     this.observations = 0;
     this.events = [];
     this.paint();
@@ -163,7 +168,7 @@ export class TransportCell extends Workbench {
             return stop;
           }
         }
-        if (!this.fast && i % 20 === 0) {
+        if (!this.fast && i % (this.displayStride || 20) === 0) {
           this.paint();
           await new Promise(requestAnimationFrame);
         }
@@ -276,6 +281,7 @@ export class TransportCell extends Workbench {
         return "rest_unverified";
       this.log("regrasp");
       if (!(await this.grasp(p, rest[2]))) return "regrasp_failed";
+      if(this.fixture.profile)this.log("regrasp_verified");
       Object.assign(guard, new GripMonitor());
       sample();
     }
@@ -316,6 +322,7 @@ export class TransportCell extends Workbench {
     }
     return {
       seed,
+      ...(this.fixture.profile ? {input:{...this.fixture.profile,initial:this.fixture.initial,target:bins.red,forceSteps:this.fixture.forceSteps}} : {}),
       scenario,
       monitor,
       results,
