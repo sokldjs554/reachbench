@@ -2,7 +2,7 @@
 
 MuJoCo에서 Franka Panda가 큐브를 집어 트레이에 놓는 시뮬레이션이다. 물체가 가려지거나 옆으로 밀렸을 때, 다시 관찰하고 집기를 재시도하면 결과가 어떻게 달라지는지 비교한다.
 
-[재시도 켬·끔 비교](https://reachbench-vision-control.ykh13571.chatgpt.site/retry/?event=grasp) · [브라우저 실험](https://reachbench-vision-control.ykh13571.chatgpt.site/) · [160회 평가](#시뮬레이션-평가)
+[재시도 켬·끔 비교](https://sokldjs554.github.io/reachbench/retry/?event=grasp) · [브라우저 실험](https://sokldjs554.github.io/reachbench/) · [160회 평가](#시뮬레이션-평가)
 
 | 첫 집기 실패 · 6.31초 | 두 번째 집기 · 12.51초 | 배치 완료 · 17.56초 |
 |---|---|---|
@@ -46,7 +46,7 @@ MuJoCo에서 Franka Panda가 큐브를 집어 트레이에 놓는 시뮬레이�
 
 ### 브라우저
 
-**실험 실행**을 누르면 브라우저에서 MuJoCo 물리를 계산한다. 평가 표에서 사례를 열면 별도 Python 실행 기록을 재생하며 `PYTHON / RECORDED`로 표시된다. 실시간 3D가 열리지 않으면 **기록으로 두 실행 비교하기**에서 seed 107 비교를 열 수 있다. [공개 데모](https://reachbench-vision-control.ykh13571.chatgpt.site/) · [공개 화면 검증 기록](docs/v3/retry-study/README.md#기록-비교-화면)
+**실험 실행**을 누르면 브라우저에서 MuJoCo 물리를 계산한다. 평가 표에서 사례를 열면 별도 Python 실행 기록을 재생하며 `PYTHON / RECORDED`로 표시된다. 실시간 3D가 열리지 않으면 **기록으로 두 실행 비교하기**에서 seed 107 비교를 열 수 있다. [공개 데모](https://sokldjs554.github.io/reachbench/) · [공개 화면 검증 기록](docs/v3/retry-study/README.md#기록-비교-화면)
 
 로컬에서 정적 사이트를 열려면 저장소 루트에서 다음 명령을 실행하고 `http://localhost:8000`으로 접속한다.
 
