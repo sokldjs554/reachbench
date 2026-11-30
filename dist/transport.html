@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>운반 중 파지 복구 · ReachBench</title>
+    <script type="importmap">
+      { "imports": { "three": "./vendor/three.module.min.js" } }
+    </script>
+    <link rel="stylesheet" href="./transport.css" />
+  </head>
+  <body>
+    <main>
+      <nav>
+        <a href="./">← ReachBench</a
+        ><a href="./retry/">기존 단일 집기 · 기록 재생</a>
+      </nav>
+      <header>
+        <div>
+          <h1>운반 중 파지 복구</h1>
+          <p>집게 안에서 움직인 큐브를 임시 받침대에 내려놓고 다시 집습니다.</p>
+        </div>
+        <span>라이브 3D · MuJoCo</span>
+      </header>
+      <div id="controls">
+        <label
+          >작업 조건
+          <select id="scenario">
+            <option value="mixed">운반 외력 · 파랑 가림</option>
+            <option value="normal">정상 분류</option>
+          </select></label
+        ><button id="run" disabled>세 물체 분류 실행</button>
+      </div>
+      <section class="station">
+        <div id="view" aria-label="Franka Panda 작업대"></div>
+        <aside>
+          <h2>카메라 관측</h2>
+          <canvas
+            id="sensor"
+            width="224"
+            height="224"
+            aria-label="현재 RGB-D 카메라의 색상 영상"
+          ></canvas>
+          <p id="camera">관측 대기</p>
+          <h2>운반 감시</h2>
+          <p id="reading">집기 후 측정</p>
+        </aside>
+      </section>
+      <output id="status" aria-live="polite">물리 엔진 준비 중</output>
+      <div class="tasks">
+        <div>빨강<strong id="red">대기</strong></div>
+        <div>초록<strong id="green">대기</strong></div>
+        <div>파랑<strong id="blue">대기</strong></div>
+      </div>
+      <h2>동작 기록</h2>
+      <div id="log"></div>
+    </main>
+    <script type="module" src="./transport-ui.mjs"></script>
+  </body>
+</html>

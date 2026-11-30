@@ -1,0 +1,157 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f5f6f4;
+  color: #152a30;
+  font: 16px/1.5 system-ui;
+}
+main {
+  max-width: 1150px;
+  margin: auto;
+  padding: 20px;
+}
+nav,
+header,
+#controls,
+.tasks {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+a {
+  color: #176761;
+}
+header {
+  padding: 18px 0;
+}
+header p,
+h1,
+h2 {
+  margin: 0;
+}
+h1 {
+  font-size: clamp(1.65rem, 4vw, 2.3rem);
+}
+h2 {
+  font-size: 1rem;
+}
+header span {
+  font-weight: bold;
+  color: #176761;
+}
+button,
+select {
+  font: inherit;
+  padding: 8px 16px;
+  border-radius: 5px;
+  border: 1px solid #78928c;
+}
+button {
+  background: #09685e;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.55;
+}
+#controls {
+  justify-content: flex-start;
+  margin-bottom: 12px;
+}
+.station {
+  display: grid;
+  grid-template-columns: 1fr minmax(150px, 22%);
+  background: #1b2630;
+  color: #eef5f4;
+}
+.station aside {
+  padding: 12px;
+  background: #26343d;
+}
+.station p {
+  margin: 4px 0 12px;
+}
+#view {
+  height: 48vh;
+  min-height: 260px;
+  min-width: 0;
+}
+canvas {
+  display: block;
+}
+#sensor {
+  width: min(100%, 180px);
+  aspect-ratio: 1;
+  margin-top: 8px;
+  background: #17232b;
+}
+output {
+  display: block;
+  padding: 12px 0;
+  font-weight: bold;
+}
+.tasks {
+  align-items: stretch;
+  margin-bottom: 16px;
+}
+.tasks div {
+  flex: 1;
+  padding: 8px;
+  border: 1px solid #ccd4d2;
+  background: white;
+}
+.tasks strong {
+  display: block;
+}
+.tasks div:nth-child(1) {
+  border-top: 3px solid #a94134;
+}
+.tasks div:nth-child(2) {
+  border-top: 3px solid #2d7546;
+}
+.tasks div:nth-child(3) {
+  border-top: 3px solid #356bab;
+}
+#log {
+  max-height: 185px;
+  overflow: auto;
+  font-variant-numeric: tabular-nums;
+}
+#log div {
+  padding: 3px 0;
+  border-bottom: 1px solid #d8dedc;
+}
+@media (max-width: 620px) {
+  main {
+    padding: 12px;
+  }
+  .station {
+    grid-template-columns: 1fr;
+  }
+  .station aside {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 0 12px;
+  }
+  .station aside h2:first-child {
+    display: none;
+  }
+  #sensor {
+    grid-row: 1/4;
+    margin: 0;
+  }
+  .station p {
+    margin: 0;
+  }
+  .tasks {
+    gap: 4px;
+  }
+  .tasks strong {
+    font-size: 0.88rem;
+  }
+}

@@ -19,12 +19,13 @@ export function judgePlacement(p,width,collision){return Math.abs(p[0]-.48)<.065
 const percentile=(xs,q)=>{xs.sort((a,b)=>a-b);const i=(xs.length-1)*q,f=Math.floor(i);return xs[f]+(xs[Math.min(f+1,xs.length-1)]-xs[f])*(i-f);};
 // Same HSV gate, 3x3 opening and largest connected component as Python. Inputs
 // contain rendered sensor pixels and calibration, never simulator target poses.
-export function estimateRGBD(rgba,depth,n,fovy,pos,rot){
+export function estimateRGBD(rgba,depth,n,fovy,pos,rot,color="red"){
  const raw=new Uint8Array(n*n),erode=new Uint8Array(n*n),mask=new Uint8Array(n*n);
  for(let i=0;i<n*n;i++){
   const r=rgba[4*i],g=rgba[4*i+1],b=rgba[4*i+2],v=Math.max(r,g,b),mn=Math.min(r,g,b),d=v-mn;
   let h=d===0?0:v===r?((g-b)/d)%6:v===g?(b-r)/d+2:(r-g)/d+4;h=(h*30+180)%180;
-  if((h<12||h>170)&&255*d/(v||1)>140&&v>60)raw[i]=1;
+  const hueMatch=color==="green" ? h>42&&h<78 : color==="blue" ? h>105&&h<135 : h<12||h>170;
+  if(hueMatch&&255*d/(v||1)>140&&v>60)raw[i]=1;
  }
  for(let y=1;y<n-1;y++)for(let x=1;x<n-1;x++){let good=1;for(let j=-1;j<=1;j++)for(let k=-1;k<=1;k++)good&=raw[(y+j)*n+x+k];erode[y*n+x]=good;}
  for(let y=1;y<n-1;y++)for(let x=1;x<n-1;x++){let any=0;for(let j=-1;j<=1;j++)for(let k=-1;k<=1;k++)any|=erode[(y+j)*n+x+k];mask[y*n+x]=any;}
@@ -43,5 +44,6 @@ export function estimateRGBD(rgba,depth,n,fovy,pos,rot){
   minx=Math.min(minx,x);miny=Math.min(miny,y);maxx=Math.max(maxx,x);maxy=Math.max(maxy,y);
  }
  if(points[0].length<12)return null;
- return {position:[(percentile(points[0],.03)+percentile(points[0],.97))/2,(percentile(points[1],.03)+percentile(points[1],.97))/2,.382],pixels:best.length,bbox:[minx,miny,maxx,maxy]};
+ const surfaceZ=percentile(points[2],.85);
+ return {surfaceZ,position:[(percentile(points[0],.03)+percentile(points[0],.97))/2,(percentile(points[1],.03)+percentile(points[1],.97))/2,.382],pixels:best.length,bbox:[minx,miny,maxx,maxy]};
 }

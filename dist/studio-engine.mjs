@@ -24,7 +24,7 @@ export class Workbench {
  fit(){const {width,height}=this.container.getBoundingClientRect();this.renderer.setSize(width,height);this.camera.aspect=width/Math.max(1,height);this.camera.updateProjectionMatrix();}
  async load(progress){
   progress('물리 엔진 준비 중');this.mj=await loadMujoco({locateFile:p=>new URL('./vendor/'+p,import.meta.url).href});
-  progress('Panda 모델 불러오는 중 · 최초 약 15 MB');const r=await fetch('./assets/workcell.mjb.gz');if(!r.ok)throw Error('로봇 모델을 불러올 수 없습니다');
+  progress('Panda 모델 불러오는 중 · 최초 약 15 MB');const r=await fetch(this.modelURL || './assets/workcell.mjb.gz');if(!r.ok)throw Error('로봇 모델을 불러올 수 없습니다');
   if(!globalThis.DecompressionStream)throw Error('이 브라우저는 모델 압축 해제를 지원하지 않습니다. 최신 Chrome 또는 Safari로 열어 주세요.');
   const bytes=new Uint8Array(await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
   this.mj.FS.writeFile('/workcell.mjb',bytes);this.vfs=new this.mj.MjVFS();this.model=this.mj.MjModel.from_binary_path('/workcell.mjb',this.vfs);this.data=new this.mj.MjData(this.model);this.ikdata=new this.mj.MjData(this.model);
@@ -65,7 +65,7 @@ export class Workbench {
   this.scene.background=new THREE.Color(0x000000);this.renderer.setRenderTarget(this.target);this.renderer.render(this.scene,c);this.renderer.readRenderTargetPixels(this.target,0,0,n,n,color);
   this.scene.overrideMaterial=this.depthMaterial;this.scene.background=new THREE.Color(0xffffff);this.renderer.render(this.scene,c);this.renderer.readRenderTargetPixels(this.target,0,0,n,n,packed);this.scene.overrideMaterial=null;this.scene.background=bg;this.renderer.setRenderTarget(null);
   for(let y=0;y<n;y++)for(let x=0;x<n;x++){const i=y*n+x,j=(n-1-y)*n+x;rgb.set(color.subarray(4*j,4*j+4),4*i);const p=4*j;const z=packed[p]/256+packed[p+1]/65536+packed[p+2]/16777216+packed[p+3]/4278190080;depth[i]=c.near*c.far/(c.far-z*(c.far-c.near));}
-  const t=performance.now(),est=estimateRGBD(rgb,depth,n,45,pos,rot);this.observations++;
+  const t=performance.now(),est=estimateRGBD(rgb,depth,n,45,pos,rot,this.targetColor);this.observations++;
   this.onSensor({rgb,depth,n,camera,estimate:est,t:this.elapsed,processing_ms:performance.now()-t});this.emit('observe',{camera,detected:!!est});
   if(est){this.marker.position.set(est.position[0],est.position[1],.407);this.marker.visible=true;}
   return est;

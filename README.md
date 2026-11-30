@@ -2,6 +2,18 @@
 
 MuJoCo에서 Franka Panda가 큐브를 집어 트레이에 놓는 시뮬레이션이다. 물체가 가려지거나 옆으로 밀렸을 때, 다시 관찰하고 집기를 재시도하면 결과가 어떻게 달라지는지 비교한다.
 
+## 운반 중 파지 감시와 세 물체 분류
+
+[라이브 분류 실행](https://sokldjs554.github.io/reachbench/transport.html?start) · [실험 조건·재현 명령](docs/transport/README.md) · [원본 로그](docs/transport/raw/)
+
+대표 장면에서 빨강은 바로 배치하고, 초록은 운반 중 집게 안에서 움직이면 멈춰 받침대에서 다시 집는다. 파랑은 덮개 때문에 재확인 후에도 보류한다. 브라우저에서 MuJoCo와 RGB-D 관측을 실행한다.
+
+별도 배치 6개씩 비교한 36회 단일 물체 실험에서 정상 운반 중단은 0/6, 외력 조건의 재집기 후 배치는 6/6이었다. 외력 조건은 감시를 꺼도 6/6 배치에 성공했다. 저마찰 낙하는 두 설정 모두 6/6이었다. 세 물체 기능 시험은 별도 8회다.
+
+로컬 실행은 `python -m http.server 8294 --directory dist` 후 `http://localhost:8294/transport.html?start`를 연다.
+
+## 기존 단일 물체 실험
+
 [재시도 켬·끔 비교](https://sokldjs554.github.io/reachbench/retry/?event=grasp) · [브라우저 실험](https://sokldjs554.github.io/reachbench/) · [160회 평가](#시뮬레이션-평가)
 
 | 첫 집기 실패 · 6.31초 | 두 번째 집기 · 12.51초 | 배치 완료 · 17.56초 |
