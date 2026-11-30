@@ -1,6 +1,10 @@
 # ReachBench
 
-MuJoCo에서 Franka Panda가 큐브를 집어 트레이에 놓는 시뮬레이션이다. 물체가 가려지거나 옆으로 밀렸을 때, 다시 관찰하고 집기를 재시도하면 결과가 어떻게 달라지는지 비교한다.
+MuJoCo에서 Franka Panda가 큐브를 집어 트레이에 놓는 시뮬레이션이다. 첫 집기를 놓쳤을 때의 재시도와 운반 중 집게 안에서 물체가 움직였을 때의 재집기를 각각 비교한다.
+
+[라이브 비교 데모](https://sokldjs554.github.io/reachbench/pair.html) · [첫 집기 재시도 42회 기록](docs/v3/retry-study/README.md)
+
+**대표 예시 보기** — 비교 화면에서 **재집기 ON/OFF 예시 보기**를 누르면 빨강 큐브, +X 4.2 N, seed 9321이 선택된다. **비교 시작**을 누르면 같은 배치를 두 번 실행한다. 이 장면에서 재집기 OFF는 큐브를 트레이 밖에 놓았고, ON은 받침대에서 다시 집어 트레이 안에 놓았다. [예시 바로가기](https://sokldjs554.github.io/reachbench/pair.html?color=red&condition=x42&seed=9321)
 
 ## 운반 중 파지 감시와 세 물체 분류
 
