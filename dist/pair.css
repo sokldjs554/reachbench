@@ -117,3 +117,181 @@
 #pair-example-note {
   margin: 0 0 12px;
 }
+
+/* Dark robotics console for the comparison page only. */
+:root {
+  color-scheme: dark;
+  --console-bg: #0d151f;
+  --console-panel: #141f2c;
+  --console-inset: #101925;
+  --console-line: #314255;
+  --console-text: #eaf2fb;
+  --console-muted: #b3c1d1;
+  --console-cyan: #68dce9;
+}
+body {
+  background: var(--console-bg);
+  color: var(--console-text);
+}
+main {
+  max-width: 1440px;
+  padding: clamp(12px, 2vw, 24px);
+}
+nav {
+  border-bottom: 1px solid var(--console-line);
+  padding-bottom: 10px;
+  font-size: .875rem;
+}
+a, .examples summary {
+  color: var(--console-cyan);
+}
+header {
+  align-items: flex-start;
+  padding: 14px 0;
+}
+h1 {
+  font-size: clamp(1.35rem, 2.6vw, 1.9rem);
+  letter-spacing: -.025em;
+}
+header p {
+  max-width: 70ch;
+  margin-top: 4px;
+  color: var(--console-muted);
+}
+header span {
+  color: #9ae5c1;
+  border: 1px solid #365a50;
+  border-radius: 5px;
+  background: #142823;
+  padding: 4px 8px;
+  font-size: .8rem;
+}
+#controls {
+  gap: 8px 12px;
+  padding: 9px 11px;
+  border: 1px solid var(--console-line);
+  border-radius: 7px;
+  background: var(--console-panel);
+}
+#controls label {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  color: var(--console-muted);
+  font-size: .875rem;
+}
+#controls select {
+  max-width: 100%;
+  color: var(--console-text);
+  background: var(--console-inset);
+  border-color: var(--console-line);
+  padding: 7px 9px;
+}
+#controls select:disabled {
+  opacity: .65;
+}
+.pair-actions {
+  margin-left: auto;
+  flex-direction: row-reverse;
+}
+#run {
+  background: var(--console-cyan);
+  color: #071920;
+  border: 1px solid transparent;
+}
+#run:hover:not(:disabled) {
+  background: #9ceaf2;
+}
+.pair-example {
+  border-color: #486b7d;
+  background: #162734;
+  color: var(--console-cyan);
+}
+:where(a, button, select, summary):focus-visible {
+  outline: 2px solid var(--console-cyan);
+  outline-offset: 3px;
+}
+#pair-example-note, .examples p, main > p {
+  color: var(--console-muted);
+  font-size: .875rem;
+}
+#inputs, #audit, #outcomes details {
+  color: var(--console-muted);
+  background: var(--console-inset);
+  border: 1px solid var(--console-line);
+}
+.pair-grid {
+  gap: 14px;
+}
+.pair-grid > section {
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid var(--console-line);
+  border-radius: 8px;
+  background: var(--console-panel);
+}
+.pair-grid #view {
+  background: #111c29;
+  border-radius: 4px;
+}
+#status {
+  color: var(--console-muted);
+  font-size: .875rem;
+  font-variant-numeric: tabular-nums;
+  padding: 9px 0 0;
+}
+.pair-grid table {
+  table-layout: fixed;
+  background: var(--console-inset);
+  color: var(--console-text);
+}
+.pair-grid th,
+.pair-grid td {
+  border-color: var(--console-line);
+  overflow-wrap: anywhere;
+  font-size: .86rem;
+  padding: 6px 7px;
+}
+.pair-grid th {
+  color: var(--console-muted);
+  background: #1b2a3a;
+}
+.pair-grid td:not(:first-child) {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.pair-grid tbody tr:nth-child(even) {
+  background: #152131;
+}
+#off-result, #on-result {
+  color: var(--console-text);
+  background: #23364c;
+  font-weight: 700;
+}
+#finishes figure:not([hidden]) {
+  border: 1px solid var(--console-line);
+  border-radius: 5px;
+  background: var(--console-inset);
+}
+#finishes img {
+  border-radius: 4px 4px 0 0;
+}
+#finishes figcaption {
+  padding: 5px 7px;
+  color: var(--console-muted);
+}
+@media (max-width: 760px) {
+  .pair-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .pair-actions {
+    margin-left: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #run, .pair-example {
+    transition: background-color .15s, color .15s;
+  }
+}
