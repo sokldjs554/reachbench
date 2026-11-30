@@ -1,4 +1,29 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="직접 실행하는 Panda 로봇팔: RGB-D 관찰, 접촉 집기, 추가 관찰과 재시도를 비교하는 ReachBench."><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Cpath stroke=%27%23b84722%27 stroke-width=%273%27 fill=%27none%27 d=%27M4 27h14M11 26V15l9-8 6 7-8 7M20 7l3-4M18 21l-2 5%27/%3E%3C/svg%3E"><title>ReachBench · Observe. Grasp. Recover.</title><link rel="stylesheet" href="studio.css"><script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script></head><body>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="직접 실행하는 Panda 로봇팔: RGB-D 관찰, 접촉 집기, 추가 관찰과 재시도를 비교하는 ReachBench."><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Cpath stroke=%27%23b84722%27 stroke-width=%273%27 fill=%27none%27 d=%27M4 27h14M11 26V15l9-8 6 7-8 7M20 7l3-4M18 21l-2 5%27/%3E%3C/svg%3E"><title>ReachBench · Observe. Grasp. Recover.</title><link rel="stylesheet" href="studio.css"><style id="reachbench-home-console">
+:root{color-scheme:dark;--ink:#eaf2fb;--muted:#b3c1d1;--line:#314255;--bg:#0d151f;--orange:#68dce9;--teal:#68dce9;--panel:#141f2c;--inset:#101925;--hover:#1c2c3d;--good:#9ae5c1;--warn:#ffd09b}
+.topbar,.workbench,.play-controls,.case-preview,details,.table-scroll,.trial-summary,#mobile-runbar{background:var(--panel);border-color:var(--line)}
+.trial-summary{padding:.8rem 1rem;border:1px solid var(--line);border-radius:6px}
+button,select,.speed select,.secondary,.scenarios button,.compare-button,.replay-link,.entry-actions a,.entry-actions button,.play-controls .case-link,#error a{color:var(--ink);background:var(--inset);border-color:var(--line)}
+button:not(:disabled):hover,.entry-actions a:hover,.play-controls .case-link:hover,.replay-link:hover{background:var(--hover)}
+.entry-actions a:first-child,.primary,.primary:not(:disabled):hover{background:#68dce9;color:#071920;border-color:#68dce9}
+.entry-actions a:first-child:hover,.primary:not(:disabled):hover{background:#9ceaf2}
+.entry-actions button:disabled{color:var(--muted);border-color:var(--line)}
+button:focus-visible,a:focus-visible,summary:focus-visible,select:focus-visible{outline-color:#68dce9}
+nav a:hover,.section-heading>a,.play-controls .case-link,#error a,.text-button{color:#68dce9}
+.execution-strip,#replay-controls,.case-shots a,caption{background:var(--inset);border-color:var(--line)}
+.case-shots a:hover,.case-shots a:focus-visible{background:var(--hover)}
+.case-shots small,.scenarios b,summary:after{color:var(--muted)}
+#phase,.run-result.success>b,.sensor-card .found{color:var(--good)}
+.run-result.failure>b,.sensor-card .missing,.trial-summary dd strong{color:var(--warn)}
+.trial-summary dl div:last-child strong{color:var(--good)}
+.scenarios .selected,.scenarios .selected:hover,.methods .selected,.methods .selected:hover{color:var(--ink);background:#1a3544;border-color:#4894a4;box-shadow:inset 3px 0 #68dce9}
+.workbench{box-shadow:none}
+.about-cards article,#events li,th,td{border-color:var(--line)}
+th{background:#1b2a3a;color:var(--ink)}
+.bar{background:#26384b}
+.bar.base i{background:#c79465}
+#scrub{accent-color:#68dce9}
+@media(max-width:760px){nav .mobile-case{color:#68dce9}.evidence .table-scroll td:first-child{background:#1b2a3a}.trial-summary{padding:.65rem .8rem}}
+</style><script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script></head><body>
 <header class="topbar"><a class="brand" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 27h14M11 26V15l9-8 6 7-8 7M20 7l3-4M18 21l-2 5m2-5 5 2"/></svg>ReachBench<span>ROBOTICS LAB / 03</span></a><nav><a href="#evidence">평가 기록</a><a class="mobile-case" href="retry/">실패·복구 비교</a><a href="legacy/">이전 실험</a><a href="https://github.com/sokldjs554/reachbench" target="_blank" rel="noopener">GitHub ↗</a></nav></header>
 <main><section class="heading"><div><p class="eyebrow">PANDA · RGB-D · CONTACT PHYSICS</p><h1>운반 중 파지 복구</h1><p class="task-intro">세 색의 큐브를 지정된 트레이로 옮깁니다. 집게 안에서 움직인 큐브는 받침대에서 다시 집고, 계속 가려진 큐브는 보류합니다.</p>
   <div class="entry-actions"><a href="pair.html">같은 장면에서 복구 비교</a><a href="transport.html?start">운반 중 복구 · 라이브 분류 실행</a><a href="retry/?event=grasp">재시도 켬·끔 비교</a><button type="button" id="hero-run" disabled>단일 큐브 실행</button></div></div><section class="trial-summary" aria-labelledby="trial-title">
