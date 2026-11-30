@@ -42,8 +42,12 @@
         ><label
           >배치 seed
           <select disabled id="seed"></select></label
-        ><button disabled id="run">비교 시작</button>
+        ><span class="pair-actions">
+          <button disabled id="run">비교 시작</button>
+          <a class="pair-example" href="pair.html?color=red&amp;condition=x42&amp;seed=9321" aria-describedby="pair-example-note">재집기 ON/OFF 예시 보기</a>
+        </span>
       </div>
+      <p id="pair-example-note">같은 조건에서 재집기 OFF는 트레이 밖에 놓였고, ON은 재집기 후 트레이 안에 놓였습니다.</p>
       <p id="inputs"></p>
       <div id="outcomes" aria-live="polite"></div>
       <details class="examples">
