@@ -1,0 +1,68 @@
+.pair-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(325px, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+.pair-grid #view {
+  background: #1b2630;
+}
+.pair-grid table {
+  border-collapse: collapse;
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+  background: white;
+}
+.pair-grid th,
+.pair-grid td {
+  text-align: left;
+  padding: 8px;
+  border-bottom: 1px solid #d3deda;
+}
+.pair-grid caption {
+  text-align: left;
+  font-weight: bold;
+  padding-bottom: 8px;
+}
+.pair-grid th:first-child {
+  width: 39%;
+}
+#audit,
+#inputs {
+  background: #e5efec;
+  padding: 10px 14px;
+  border-radius: 4px;
+}
+#inputs {
+  font-variant-numeric: tabular-nums;
+}
+#audit:empty {
+  display: none;
+}
+@media (max-width: 760px) {
+  .pair-grid {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .pair-grid #view {
+    height: 35vh;
+  }
+}
+
+#finishes {
+  display: flex;
+  gap: 8px;
+}
+#finishes figure {
+  flex: 1;
+  min-width: 0;
+  margin: 8px 0;
+}
+#finishes img {
+  display: block;
+  width: 100%;
+  background: #1b2630;
+}
+#finishes figcaption {
+  font-size: 0.9rem;
+}
