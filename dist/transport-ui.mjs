@@ -57,12 +57,20 @@ try {
       ctx.strokeRect(x, y, r - x, b - y);
     }
     $("#camera").textContent =
+      labels[cell.color] +
+      " · " +
+      cell.data.time.toFixed(2) +
+      "초 · " +
       { front: "전면", back: "후면", observer: "운반 측면" }[camera] +
       " · " +
       (estimate ? "검출" : "관측 불가");
   };
   cell.onReading = (r, f) => {
     $("#reading").textContent =
+      labels[cell.color] +
+      " · " +
+      cell.data.time.toFixed(2) +
+      "초 · " +
       (labels[r.state] || r.state) +
       " · 상대 이동 " +
       (r.displacement === undefined
@@ -74,12 +82,16 @@ try {
   };
   await cell.load((msg) => (status.textContent = msg));
   cell.setup(41, "mixed", false);
+  cell.controls.addEventListener("change", () =>
+    cell.renderer.render(cell.scene, cell.camera),
+  );
   button.disabled = false;
   status.textContent = "실행 준비";
   button.onclick = async () => {
     button.disabled = true;
     $("#scenario").disabled = true;
     log.replaceChildren();
+    $("#reading").textContent = "집기 후 측정";
     for (const c of ["red", "green", "blue"]) $("#" + c).textContent = "대기";
     status.textContent = "라이브 물리 계산 중";
     try {

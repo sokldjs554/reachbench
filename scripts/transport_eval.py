@@ -9,11 +9,12 @@ p.add_argument('--conditions',nargs='+',default=['normal','friction','force','dr
 p.add_argument('--output',type=Path,required=True)
 p.add_argument('--multi',action='store_true')
 p.add_argument('--chromium',default='/usr/bin/chromium')
+p.add_argument('--ignore-https-errors',action='store_true')
 args=p.parse_args()
 args.output.mkdir(parents=True,exist_ok=True)
 with sync_playwright() as pw:
  b=pw.chromium.launch(executable_path=args.chromium,args=['--no-sandbox','--enable-unsafe-swiftshader'])
- page=b.new_page(viewport={'width':680,'height':480},ignore_https_errors=True)
+ page=b.new_page(viewport={'width':680,'height':480},ignore_https_errors=args.ignore_https_errors)
  page.on('pageerror',lambda e:print(e,flush=True))
  page.goto(args.url+'?test');page.wait_for_function('window.transportCell',timeout=90000)
  for seed in args.seeds:
