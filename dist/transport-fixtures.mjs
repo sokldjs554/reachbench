@@ -5,7 +5,7 @@ export function disturb(cell, t) {
   const { scenario, single } = cell.fixture,
     body = cell.id("BODY", bodyName(cell.color)),
     g = cell.id("GEOM", bodyName(cell.color) + "_geom");
-  const testColor = single ? "red" : "green";
+  const testColor = single ? cell.fixture.color : "green";
   if (cell.color !== testColor) return;
   const profile=cell.fixture.profile;
   if(profile){

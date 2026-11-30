@@ -64,7 +64,8 @@ export class TransportCell extends Workbench {
     this.logbook.push(item);
     this.display(item);
   }
-  setup(seed, scenario, single) {
+  setup(seed, scenario, single, color="red") {
+    if(!Object.hasOwn(bins,color)) throw Error("Unknown cube color");
     const m = this.model,
       d = this.data;
     this.mj.mj_resetData(m, d);
@@ -73,7 +74,7 @@ export class TransportCell extends Workbench {
     this.drops = {};
     this.color = "red";
     this.marker.visible = false;
-    this.fixture = { scenario, single, profile:profileFor(scenario), forceSteps:0 };
+    this.fixture = { scenario, single, color, profile:profileFor(scenario), forceSteps:0 };
     d.qpos.set(HOME);
     d.qpos[7] = d.qpos[8] = 0.04;
     d.ctrl.set(HOME);
@@ -107,7 +108,7 @@ export class TransportCell extends Workbench {
     this.mj.mj_forward(m, d);
     for (let i = 0; i < 250; i++) this.mj.mj_step(m, d);
     if(this.fixture.profile){
-      const id=this.id("BODY","cube");
+      const id=this.id("BODY",bodyName(color));
       this.fixture.initial=Array.from(d.xpos.slice(3*id,3*id+3));
     }
     this.observations = 0;
@@ -296,14 +297,14 @@ export class TransportCell extends Workbench {
   async run(
     seed,
     scenario,
-    { single = false, monitor = true, fast = false } = {},
+    { single = false, monitor = true, fast = false, color = "red" } = {},
   ) {
     this.fast = fast;
-    this.setup(seed, scenario, single);
+    this.setup(seed, scenario, single,color);
     const start = this.data.time;
     const results = {},
       pending = [];
-    for (const c of single ? ["red"] : Object.keys(bins)) {
+    for (const c of single ? [color] : Object.keys(bins)) {
       results[c] = await this.task(c, monitor);
       this.log(results[c]);
       if (["hidden", "outside_workspace"].includes(results[c])) pending.push(c);
@@ -322,7 +323,7 @@ export class TransportCell extends Workbench {
     }
     return {
       seed,
-      ...(this.fixture.profile ? {input:{...this.fixture.profile,initial:this.fixture.initial,target:bins.red,forceSteps:this.fixture.forceSteps}} : {}),
+      ...(this.fixture.profile ? {input:{...this.fixture.profile,initial:this.fixture.initial,target:bins[color],forceSteps:this.fixture.forceSteps}} : {}),
       scenario,
       monitor,
       results,
